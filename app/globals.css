@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* ── KAARĪGAR Design System ─────────────────────────────────── */
+
+@theme inline {
+  --color-crimson: #8B1A1A;
+  --color-crimson-dark: #6B1010;
+  --color-crimson-light: #9B2A2A;
+  --color-saffron: #D4890A;
+  --color-saffron-light: #E8B84B;
+  --color-indigo: #1A1A4E;
+  --color-indigo-dark: #0D0D30;
+  --color-ivory: #F5ECD7;
+  --color-ivory-dark: #E8D9B8;
+  --color-gold: #E8B84B;
+  --color-obsidian: #0D0D0D;
+
+  --color-background: var(--ivory);
+  --color-foreground: #1A1710;
+  --color-muted-foreground: #6B6050;
+
+  --font-playfair: var(--font-playfair-display), "Playfair Display", serif;
+  --font-cormorant: var(--font-cormorant-garamond), "Cormorant Garamond", serif;
+}
+
+:root {
+  --crimson: #8B1A1A;
+  --crimson-dark: #6B1010;
+  --saffron: #D4890A;
+  --gold: #E8B84B;
+  --indigo: #1A1A4E;
+  --indigo-dark: #0D0D30;
+  --ivory: #F5ECD7;
+  --ivory-dark: #E8D9B8;
+  --obsidian: #0D0D0D;
+  --font-playfair-display: "Playfair Display", serif;
+  --font-cormorant-garamond: "Cormorant Garamond", serif;
+  --foreground: 30 18% 8%;
+  --muted-foreground: 30 12% 38%;
+}
+
+html { scroll-behavior: auto; }
+
+body {
+  background-color: var(--obsidian);
+  color: var(--ivory);
+  overflow-x: hidden;
+  font-family: var(--font-cormorant-garamond);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection { background-color: var(--saffron); color: var(--obsidian); }
+::-moz-selection { background-color: var(--saffron); color: var(--obsidian); }
+
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; -ms-overflow-style: none; }
+
+.text-shadow-gold { text-shadow: 0 2px 24px rgba(212, 137, 10, 0.35); }
+.text-shadow-dark { text-shadow: 0 4px 40px rgba(0, 0, 0, 0.6); }
+
+/* ── Marquee ────────────────────────────────────────────────── */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.333%); }
+}
+.animate-marquee { animation: marquee 30s linear infinite; }
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
